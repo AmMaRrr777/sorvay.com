@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>استبيان بحث التخرج | أثر الذكاء الاصطناعي في كشف الاحتيال المالي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f7 0%, #e0e8f0 100%);
+            font-family: 'Tajawal', 'Segoe UI', 'Cairo', system-ui, -apple-system, sans-serif;
+            color: #1e2a3a;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .survey-header {
+            background: #0b2b3f;
+            color: white;
+            padding: 2rem 2rem 1.8rem;
+            border-bottom: 6px solid #ffb74d;
+        }
+
+        .survey-header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.3px;
+        }
+
+        .survey-header .sub {
+            font-size: 1rem;
+            opacity: 0.9;
+            border-right: 3px solid #ffb74d;
+            padding-right: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .uni-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            gap: 1rem;
+        }
+
+        /* تم إخفاء قسم الباحثات بالكامل */
+        .researchers {
+            display: none;
+        }
+
+        .note-card {
+            background: #fef7e0;
+            border-right: 5px solid #f4b942;
+            padding: 1rem 1.8rem;
+            margin: 1.5rem 2rem 0 2rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            color: #5a4a2a;
+        }
+
+        .form-section {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #e9edf2;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0f3b4f;
+            margin-bottom: 1.5rem;
+            border-right: 6px solid #2c7da0;
+            padding-right: 1rem;
+        }
+
+        .question-item {
+            background: #ffffff;
+            margin-bottom: 1.6rem;
+            padding: 1rem 1rem 1rem 0.5rem;
+            border-radius: 20px;
+            transition: 0.1s ease;
+            border: 1px solid #eef2f8;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.9rem;
+            color: #1e2f3a;
+            padding-right: 0.5rem;
+        }
+
+        .likert-scale {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: flex-start;
+            background: #fbfdff;
+            padding: 0.5rem 0.8rem;
+            border-radius: 60px;
+        }
+
+        .likert-option {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #f1f5f9;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+
+        .likert-option input {
+            margin: 0;
+            cursor: pointer;
+            transform: scale(1.05);
+        }
+
+        .likert-option label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: #1f3b4a;
+        }
+
+        .likert-option:hover {
+            background: #e6edf4;
+        }
+
+        .demographics {
+            background: #f8fafd;
+            margin: 1rem 2rem 2rem 2rem;
+            border-radius: 28px;
+            padding: 1.5rem;
+            border: 1px solid #dfe6ed;
+        }
+
+        .demo-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #155f73;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .demo-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .demo-field label {
+            font-weight: 700;
+            color: #2c5a6e;
+        }
+
+        .demo-field select, .demo-field input {
+            padding: 0.7rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        button.submit-btn {
+            background: #1d6f3f;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 50px;
+            width: 260px;
+            margin: 1.5rem auto 2.5rem;
+            display: block;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+            font-family: inherit;
+        }
+
+        button.submit-btn:hover {
+            background: #0f5a34;
+            transform: translateY(-2px);
+        }
+
+        .status-msg {
+            text-align: center;
+            font-weight: 600;
+            margin: 0 2rem 2rem;
+            padding: 0.8rem;
+            border-radius: 60px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.8rem;
+            background: #f1f5f9;
+            color: #4a6272;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 700px) {
+            .form-section, .demographics {
+                padding: 1rem;
+                margin: 0.5rem 1rem;
+            }
+            .likert-scale {
+                gap: 0.5rem;
+            }
+            .likert-option {
+                padding: 0.3rem 0.7rem;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+        .required-star {
+            color: #c72a2a;
+            font-size: 0.9rem;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="survey-header">
+        <h1>استبانة بحث التخرج</h1>
+        <div class="sub">
+            أثر الذكاء الاصطناعي في كشف الاحتيال المالي<br>
+            (دراسة ميدانية على الجهات الحكومية والمحاسبيين القانونيين في محافظة المهرة وحضرموت)
+        </div>
+        <div class="uni-badge">
+            <span>الجمهورية اليمنية – جامعة المهرة<br>كلية العلوم الإدارية – قسم المحاسبة</span>
+            <!-- تم إخفاء اسم المشرف -->
+        </div>
+    </div>
+    <!-- تم حذف قسم الباحثات بالكامل (display:none) -->
+    
+    <div class="note-card">
+         تعريف مختصر: تطبيقات الذكاء الاصطناعي في الرقابة المالية تشمل تقنيات تحليل البيانات، مقارنة السجلات، كشف التكرار، والتنبيه للعمليات غير المعتادة.<br>
+        نأمل الإجابة بموضوعية وفق مقياس (أوافق بشدة – أوافق – محايد – لا أوافق – لا أوافق بشدة).
+    </div>
+
+    <form id="surveyForm">
+        <div id="questionsContainer"></div>
+
+        <div class="demographics">
+            <div class="demo-title"> معلومات عامة (اختيارية – تضمن عدم تحديد الهوية)</div>
+            <div class="demo-grid">
+                <div class="demo-field">
+                    <label>نوع الجهة</label>
+                    <select name="demo_entity">
+                        <option value="">-- اختر --</option>
+                        <option value="حكومية">جهة حكومية</option>
+                        <option value="خاصة">قطاع خاص</option>
+                        <option value="غير ربحي">منظمة غير ربحية</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+                <div class="demo-field">
+                    <label>سنوات الخبرة</label>
+                    <select name="demo_exp">
+                        <option value="">-- اختر --</option>
+                        <option value="أقل من 5 سنوات">أقل من 5 سنوات</option>
+                        <option value="5 - 10 سنوات">5 – 10 سنوات</option>
+                        <option value="أكثر من 10 سنوات">أكثر من 10 سنوات</option>
+                    </select>
+                </div>
+                <div class="demo-field">
+                    <label>المسمى الوظيفي / الدور</label>
+                    <input type="text" name="demo_role" placeholder="مثال: محاسب قانوني، مراجع داخلي ..." autocomplete="off">
+                </div>
+                <div class="demo-field">
+                    <label>المحافظة</label>
+                    <select name="demo_region">
+                        <option value="">-- اختر --</option>
+                        <option value="المهرة">المهرة</option>
+                        <option value="حضرموت">حضرموت</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+            </div>
+            <p style="font-size:0.75rem; margin-top:1rem; color:#556b7c;">✅ جميع بياناتك مجهولة المصدر، ولن تُستخدم إلا لأغراض البحث العلمي.</p>
+        </div>
+
+        <div id="formStatus" class="status-msg"></div>
+        <button type="button" id="sendSurveyBtn" class="submit-btn">✉️ إرسال الاستبيان</button>
+    </form>
+    <footer>
+        مع خالص الشكر والتقدير لمساهمتكم العلمية | نتائج البحث تسهم في تطوير الأنظمة الرقابية باستخدام الذكاء الاصطناعي
+    </footer>
+</div>
+
+<script>
+    // تعريف محاور الاستبيان (نفس الأسئلة الأصلية)
+    const surveySections = [
+        {
+            title: "المحور الأول: استخدام أدوات التحليل الذكي في العمل الرقابي",
+            questions: [
+                "تستخدم الجهة وسائل تساعد على مقارنة البيانات المالية واكتشاف الفروقات غير المعتادة",
+                "تستخدم الجهة تقارير أو كشوفا تساعد على اكتشاف العمليات المكررة أو غير الطبيعية",
+                "يتم الاستفادة من تحليل البيانات عند مراجعة الرواتب أو المصروفات أو العهد أو المشتريات",
+                "تساعد أدوات التحليل الذكي على فحص عدد كبير من العمليات بدل الاكتفاء بعينة محدودة فقط",
+                "تستخدم الجهة الربط بين أكثر من سجل أو مصدر بيانات للتأكد من صحة العمليات المالية",
+                "تساعد أدوات التحليل الذكي على لفت الانتباه إلى العمليات التي تحتاج فحصاً أعمق",
+                "اصبح استخدام أدوات التحليل الذكي جزءاً مهمًا من العمل الرقابي في الجهة"
+            ]
+        },
+        {
+            title: "المحور الثاني: مؤشرات الاحتيال المالي",
+            questions: [
+                "تظهر أحيان عمليات مالية مكرره أو متشابهة بصوره غير مبرره",
+                "تظهر أحيان فورقات بين السجلات المالية والواقع الفعلي دون تفسير واضح.",
+                "قد تظهر حالات صرف او تحويل او قيد لا تتفق مع طبيعة العمل المعتادة في الجهة.",
+                "قد تظهر أسماء او جهات او عمليات لا تتوافر لها مستندات او مبررات كافية.",
+                "قد تظهر مبالغ او فواتير او كميات مبالغ فيها مقارنه بالمعتاد أو بالموجود فعلياً.",
+                "قد تتكرر بعض مخالفات المالية بسبب ضعف المتابعة والرقابة.",
+                "توجد في بعض الاحيان مؤشرات تدل على احتمال وجود تلاعب في الرواتب او مشتريات أو العهد أو المخزون."
+            ]
+        },
+        {
+            title: "المحور الثالث: أثر أدوات التحليل الذكي في كشف الاحتيال",
+            questions: [
+                "تساعد أدوات التحليل الذكي في اكتشاف العمليات المالية غير الطبيعية في وقت مبكر.",
+                "تساعد هذه الأدوات في كشف التكرار غير المبرر في الأسماء أو المبالغ أو المعاملات.",
+                "تسهم أدوات التحليل الذكي في اكتشاف الفروقات بين السجلات المالية والواقع الفعلي.",
+                "تساعد أدوات التحليل الذكي في كشف مؤشرات التلاعب في الرواتب أو المشتريات أو العهد أو المخزون",
+                "تسهم أدوات التحليل الذكي في تقليل احتمال مرور بعض حالات الاحتيال دون اكتشاف.",
+                "تساعد هذه الأدوات في كشف العمليات التي تبدو سليمة في الظاهر لكنها تحمل مؤشرات خطر عند التحليل.",
+                "استخدام أدوات التحليل الذكي يزيد من قدرة الجهة على الكشف المبكر عن الاحتيال المالي"
+            ]
+        },
+        {
+            title: "المحور الرابع: أثر أدوات التحليل الذكي في جودة القرار وكفاءة الإجراءات الرقابية",
+            questions: [
+                "تساعد أدوات التحليل الذكي في اتخاذ قرارات رقابية أكثر دقة.",
+                "تسهم هذه الأدوات في توجيه الاهتمام الرقابي إلى العمليات الأعلى خطورة",
+                "تقلل أدوات التحليل الذكي من الاعتماد الكامل على الاجتهاد الشخصي عند الفحص.",
+                "تساعد هذه الأدوات في تقليل الوقت اللازم لاكتشاف المشكلات المالية.",
+                "تسهم أدوات التحليل الذكي في دعم كتابة ملاحظات وتقارير رقابية أكثر وضوحاً وقوة.",
+                "تساعد هذه الأدوات في رفع كفاءة العمل الرقابي من حيث السرعة والدقة والتنظيم.",
+                "تسهم أدوات التحليل الذكي في تحسين متابعة المخالفات والتوصيات بعد اكتشافها."
+            ]
+        },
+        {
+            title: "المحور الخامس: متطلبات ومعوقات تطبيق أدوات التحليل الذكي",
+            questions: [
+                "تتوفر في الجهة بيانات مالية منظمة يمكن الاعتماد عليها في التحليل.",
+                "تتوفر في الجهة أنظمة أو برامج تساعد على استخراج التقارير والفروقات بسهولة.",
+                "يوجد دعم من الإدارة العليا لاستخدام أدوات التحليل الذكي في العمل الرقابي.",
+                "يوجد تدريب أو تأهيل كافٍ للعاملين على استخدام أدوات التحليل وفهم نتائجها.",
+                "يوجد تعاون بين الأقسام يسهل الحصول على البيانات اللازمة للفحص والتحليل.",
+                "تساعد البنية التقنية الموجودة في الجهة على تطبيق أدوات التحليل الذكي بصورة عملية.",
+                "لدى الجهة استعداد لتوسيع استخدام أدوات التحليل الذكي لتحسين كشف الاحتيال المالي."
+            ]
+        }
+    ];
+
+    const likertOptions = [
+        { value: 5, label: "أوافق بشدة" },
+        { value: 4, label: "أوافق" },
+        { value: 3, label: "محايد" },
+        { value: 2, label: "لا أوافق" },
+        { value: 1, label: "لا أوافق بشدة" }
+    ];
+
+    function buildSurveyForm() {
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = '';
+        let globalQCounter = 0;
+
+        surveySections.forEach((section, secIdx) => {
+            const sectionDiv = document.createElement('div');
+            sectionDiv.className = 'form-section';
+            const titleEl = document.createElement('h2');
+            titleEl.className = 'section-title';
+            titleEl.innerText = section.title;
+            sectionDiv.appendChild(titleEl);
+
+            section.questions.forEach((questionText, qIdx) => {
+                globalQCounter++;
+                const qName = `sec${secIdx+1}_q${qIdx+1}`;
+                const qItem = document.createElement('div');
+                qItem.className = 'question-item';
+                const qTextSpan = document.createElement('div');
+                qTextSpan.className = 'question-text';
+                qTextSpan.innerHTML = `${globalQCounter}. ${questionText} <span class="required-star" title="إجباري">*</span>`;
+                qItem.appendChild(qTextSpan);
+
+                const likertDiv = document.createElement('div');
+                likertDiv.className = 'likert-scale';
+                likertOptions.forEach(opt => {
+                    const radioId = `${qName}_val${opt.value}`;
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'likert-option';
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = qName;
+                    radio.value = opt.value;
+                    radio.id = radioId;
+                    const label = document.createElement('label');
+                    label.htmlFor = radioId;
+                    label.innerText = opt.label;
+                    optionDiv.appendChild(radio);
+                    optionDiv.appendChild(label);
+                    likertDiv.appendChild(optionDiv);
+                });
+                qItem.appendChild(likertDiv);
+                sectionDiv.appendChild(qItem);
+            });
+            container.appendChild(sectionDiv);
+        });
+    }
+
+    function validateAllQuestions() {
+        const allRadioGroups = new Set();
+        const allRadios = document.querySelectorAll('input[type="radio"]');
+        allRadios.forEach(radio => {
+            if (radio.name && radio.name.startsWith('sec')) {
+                allRadioGroups.add(radio.name);
+            }
+        });
+        let missing = 0;
+        for (let groupName of allRadioGroups) {
+            if (!document.querySelector(`input[name="${groupName}"]:checked`)) missing++;
+        }
+        return missing;
+    }
+
+    function gatherFormData() {
+        const answers = {};
+        const allRadios = document.querySelectorAll('input[type="radio"]:checked');
+        allRadios.forEach(radio => {
+            if (radio.name && radio.name.startsWith('sec')) {
+                answers[radio.name] = parseInt(radio.value, 10);
+            }
+        });
+        const demographics = {
+            entity: document.querySelector('select[name="demo_entity"]')?.value || '',
+            experience: document.querySelector('select[name="demo_exp"]')?.value || '',
+            role: document.querySelector('input[name="demo_role"]')?.value || '',
+            region: document.querySelector('select[name="demo_region"]')?.value || ''
+        };
+        return { answers, demographics };
+    }
+
+    function showMessage(msg, isError = false) {
+        const statusDiv = document.getElementById('formStatus');
+        statusDiv.innerHTML = msg;
+        statusDiv.style.background = isError ? '#ffe0df' : '#e0f7ea';
+        statusDiv.style.color = isError ? '#b91c1c' : '#116b3e';
+        statusDiv.style.padding = '12px';
+        statusDiv.style.borderRadius = '40px';
+        setTimeout(() => {
+            if (!isError && statusDiv.innerHTML === msg) setTimeout(() => { statusDiv.innerHTML = ''; }, 4000);
+        }, 5000);
+    }
+
+    async function submitSurvey() {
+        const missingCount = validateAllQuestions();
+        if (missingCount > 0) {
+            showMessage(` لم تكتمل الإجابة: رجاء الإجابة على جميع فقرات الاستبيان (${missingCount} سؤالاً غير مجاب).`, true);
+            return;
+        }
+
+        const { answers, demographics } = gatherFormData();
+        if (Object.keys(answers).length !== 35) {
+            showMessage(`يرجى الإجابة على جميع الأسئلة (${Object.keys(answers).length} / 35)`, true);
+            return;
+        }
+
+        const payload = {
+            answers: answers,
+            demographics: demographics,
+            submitted_at: new Date().toISOString()
+        };
+
+        const submitBtn = document.getElementById('sendSurveyBtn');
+        const originalText = submitBtn.innerText;
+        submitBtn.innerText = 'جاري الإرسال...';
+        submitBtn.disabled = true;
+
+        try {
+            const response = await fetch('submit.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+            if (response.ok && result.success) {
+                showMessage('✅ تم إرسال الاستبيان بنجاح! شكراً جزيلاً لمساهمتكم العلمية.', false);
+                const resetOption = confirm('تم حفظ ردودك بنجاح. هل ترغب في مسح النموذج وبدء استبيان جديد؟');
+                if (resetOption) {
+                    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+                    document.querySelectorAll('select, input[type="text"]').forEach(field => {
+                        if(field.tagName === 'SELECT') field.selectedIndex = 0;
+                        else if(field.type === 'text') field.value = '';
+                    });
+                }
+            } else {
+                showMessage('❌ حدث خطأ أثناء إرسال البيانات: ' + (result.message || 'يرجى المحاولة لاحقاً'), true);
+            }
+        } catch (err) {
+            console.error(err);
+            showMessage('❌ فشل الاتصال بالخادم. تأكد من رفع الملفات على الاستضافة بشكل صحيح.', true);
+        } finally {
+            submitBtn.innerText = originalText;
+            submitBtn.disabled = false;
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        buildSurveyForm();
+        document.getElementById('sendSurveyBtn').addEventListener('click', submitSurvey);
+    });
+</script>
+</body>
+</html>
